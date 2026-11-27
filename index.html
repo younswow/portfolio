@@ -64,7 +64,7 @@ p { margin: 0; }
   display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 64px;
 }
 
-.side { position: sticky; top: env(safe-area-inset-top, 0px); align-self: start; padding-block: 72px 40px; display: flex; flex-direction: column; gap: 20px; }
+.side { position: sticky; top: env(safe-area-inset-top, 0px); align-self: start; max-height: 100vh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding-block: 72px 40px; display: flex; flex-direction: column; gap: 20px; }
 .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 h1 { font-size: clamp(40px, 5vw, 52px); font-weight: 800; letter-spacing: -0.035em; }
 .role { font-size: 19px; font-weight: 600; }
@@ -193,8 +193,8 @@ svg text { font-family: var(--font); fill: var(--fg); }
 .dotlabel { display: inline-flex; align-items: center; gap: 6px; }
 .dotlabel::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
 .cvlinks { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
-.btn-strong { background: var(--theme); color: #ffffff; border-color: var(--theme); }
-.btn-strong:hover { color: #ffffff; background: color-mix(in srgb, var(--theme) 85%, #000); border-color: color-mix(in srgb, var(--theme) 85%, #000); }
+.btn-strong { background: #111111; color: #ffffff; border-color: #111111; }
+.btn-strong:hover { color: #ffffff; background: #333333; border-color: #333333; }
 .about { background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(0,0,0,.04); border-radius: 16px; padding: 26px 28px; }
 .about .sg > span { display: inline-flex; align-items: center; gap: 8px; }
 .about .sg > span::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--dot); flex: none; }
@@ -216,7 +216,7 @@ svg text { font-family: var(--font); fill: var(--fg); }
 
 @media (max-width: 980px) {
   .page { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .side { position: static; margin-top: 28px; padding: 30px; border-radius: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 28px 36px; align-items: start;
+  .side { position: static; max-height: none; overflow: visible; margin-top: 28px; padding: 30px; border-radius: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 28px 36px; align-items: start;
     background: color-mix(in srgb, var(--theme) 6%, var(--surface)); border: 1px solid color-mix(in srgb, var(--theme) 20%, var(--line)); }
   nav { display: none; }
   main { padding-block: 40px 64px; gap: 72px; }
